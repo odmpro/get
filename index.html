@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Target Gift Card — $750 Reward</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --target-red:       #CC0000;
+    --target-red-hover: #AA0000;
+    --target-red-light: #fff0f0;
+    --target-red-border:#f5c0c0;
+    --black:            #1a1a1a;
+    --gray:             #767676;
+    --light-gray:       #f7f7f7;
+    --mid-gray:         #e0e0e0;
+    --white:            #ffffff;
+    --green:            #2e7d32;
+    --green-bg:         #f0f7f0;
+    --green-border:     #b8ddb8;
+  }
+
+  html, body {
+    min-height: 100vh;
+    /* Target brand font: Helvetica Neue / Arial — clean, bold, no-nonsense retail */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: var(--light-gray);
+    color: var(--black);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 16px 32px;
+  }
+  @media (min-width: 600px) {
+    .page-wrapper { padding: 36px 24px 48px; align-items: center; }
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    /* Target brand uses sharper, less-rounded corners vs Apple */
+    box-shadow: 0 2px 20px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+    width: 100%;
+    max-width: 400px;
+    overflow: hidden;
+    animation: cardIn 0.45s cubic-bezier(0.22,1,0.36,1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Header — white so red Target logo shows cleanly ── */
+  .card-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--mid-gray);
+    padding: 24px 28px 20px;
+    text-align: center;
+  }
+
+  /*
+   * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   * 📌 LOGO — LINE 208 in the HTML section
+   *    Replace src="YOUR_LOGO_HERE" with your
+   *    Target logo PNG path or base64 string.
+   *    Header is white — red logo shows perfectly.
+   *    No filters needed.
+   * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   */
+  .card-logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  @media (min-width: 600px) {
+    .card-logo { width: 64px; height: 64px; }
+  }
+
+  /* ── Body ── */
+  .card-body { padding: 20px 24px 0; }
+  @media (min-width: 600px) {
+    .card-body { padding: 24px 28px 0; }
+  }
+
+  /* ── Amount ── */
+  .amount-display {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .amount-number {
+    font-size: 72px;
+    font-weight: 900;
+    /* Target brand: pure red headline — bold retail energy */
+    color: var(--target-red);
+    letter-spacing: -3px;
+    line-height: 0.95;
+    display: block;
+  }
+  @media (min-width: 600px) {
+    .amount-number { font-size: 80px; }
+  }
+  .amount-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* ── Steps ── */
+  .steps-list {
+    list-style: none;
+    margin-bottom: 18px;
+    background: var(--light-gray);
+    border-radius: 10px;
+    padding: 2px 0;
+  }
+  .steps-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--black);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .steps-list li:last-child { border-bottom: none; }
+  .step-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--target-red);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ── CTA ── */
+  .cta-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--target-red);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.15s, transform 0.1s;
+    margin-bottom: 18px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (min-width: 600px) {
+    .cta-btn { padding: 17px; font-size: 17px; }
+  }
+  .cta-btn:hover  { background: var(--target-red-hover); }
+  .cta-btn:active { transform: scale(0.985); }
+
+  /* ── Notification badge ── */
+  .notif-badge {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    transition: opacity 0.4s ease;
+  }
+  .notif-badge.fading { opacity: 0; }
+  .notif-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+  .notif-text { font-size: 12.5px; color: #1a5c1a; font-weight: 500; line-height: 1.4; }
+  .notif-text strong { font-weight: 700; }
+
+  /* ── Residency ── */
+  .residency-section {
+    padding: 16px 0;
+    border-top: 1px solid var(--mid-gray);
+    border-bottom: 1px solid var(--mid-gray);
+  }
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .flags-row { display: flex; justify-content: center; }
+  .flag-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--light-gray);
+    border-radius: 6px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--black);
+    border: 1px solid var(--mid-gray);
+  }
+  .flag-emoji { font-size: 19px; }
+
+  /* ── Trust ── */
+  .trust-section { padding: 14px 0 22px; }
+  .trust-row {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray);
+  }
+  .trust-icon { color: var(--target-red); display: flex; align-items: center; }
+
+  /* ── Footnote ── */
+  .footnote {
+    font-size: 10.5px;
+    color: #c0c0c0;
+    text-align: center;
+    padding: 0 24px 18px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="card">
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- 📌 LOGO — replace src value with your file     -->
+    <!--    Line 279 · White header, red logo shows     -->
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="card-header">
+      <img class="card-logo" src="logo.png" alt="Target">
+    </div>
+    <!-- ══════════════════════════════════════════════ -->
+
+    <div class="card-body">
+
+      <div class="amount-display">
+        <span class="amount-number">$750</span>
+        <span class="amount-label">Target Gift Card</span>
+      </div>
+
+      <ul class="steps-list">
+        <li><span class="step-num">1</span>Click "Start Now" to begin</li>
+        <li><span class="step-num">2</span>Enter Your Basic Info</li>
+        <li><span class="step-num">3</span>Complete Required Offers</li>
+        <li><span class="step-num">4</span>Claim Your Reward</li>
+      </ul>
+
+      <a href="https://trksy.org/aff_c?offer_id=250&aff_id=32473" class="cta-btn">Start Now →</a>
+
+      <div class="notif-badge" id="notif">
+        <div class="notif-dot"></div>
+        <div class="notif-text" id="notif-text"></div>
+      </div>
+
+      <div class="residency-section">
+        <div class="section-label">Available to Residents of</div>
+        <div class="flags-row">
+          <div class="flag-chip">
+            <span class="flag-emoji">🇺🇸</span>
+            <span>United States</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-section">
+        <div class="section-label">You're Protected</div>
+        <div class="trust-row">
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <span>SSL Protected</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <span>Secure Process</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="footnote">Complete 4–5 partner offers to finish the review process. Only one participant per household.</p>
+
+  </div>
+</div>
+
+<script>
+  const names = [
+    ["Sarah", "D"], ["James", "R"], ["Emily", "K"], ["Michael", "T"],
+    ["Ashley", "M"], ["David", "H"], ["Jessica", "L"], ["Chris", "W"],
+    ["Brittany", "N"], ["Tyler", "S"], ["Megan", "C"], ["Ryan", "P"]
+  ];
+  const cities  = ["New York", "Los Angeles", "Chicago", "Houston", "Phoenix"];
+  const amounts = ["$250", "$300", "$750"];
+
+  function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function buildText() {
+    const [first, last] = rand(names);
+    return `<strong>${first} ${last}. from ${rand(cities)}</strong> just received ${rand(amounts)} 🎉`;
+  }
+
+  const badge = document.getElementById("notif");
+  const text  = document.getElementById("notif-text");
+
+  text.innerHTML = buildText();
+
+  setInterval(() => {
+    badge.classList.add("fading");
+    setTimeout(() => {
+      text.innerHTML = buildText();
+      badge.classList.remove("fading");
+    }, 420);
+  }, 5000);
+</script>
+</body>
+</html>
